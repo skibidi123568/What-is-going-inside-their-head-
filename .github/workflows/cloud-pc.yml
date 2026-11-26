@@ -1,0 +1,27 @@
+name: Cloud PC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Set AnyDesk password
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+          echo "YOUR_PASSWORD" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive (55 min)
+        run: Start-Sleep -Seconds 3300
